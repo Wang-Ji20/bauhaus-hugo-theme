@@ -26,3 +26,8 @@
 {{ with resources.Get "js/main.js" | minify }}
 <script src="{{ .RelPermalink }}" defer></script>
 {{ end }}
+
+<!-- Math formula rendering (KaTeX CDN, low-resource conditional load) -->
+{{ if or .Params.math site.Params.math (strings.Contains .RawContent "$") }}
+{{ partial "math.html" . }}
+{{ end }}

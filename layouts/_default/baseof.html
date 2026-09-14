@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ with .Language.Locale }}{{ . }}{{ else }}zh-CN{{ end }}">
-
 <head>
   {{ partial "head.html" . }}
 </head>
-
 <body>
   {{ block "header" . }}
-  {{ partial "header.html" . }}
+    {{ partial "header.html" . }}
   {{ end }}
 
   <main id="main-content">
@@ -15,8 +13,7 @@
   </main>
 
   {{ block "footer" . }}
-  {{ partial "footer.html" . }}
+    {{ partial "footer.html" . }}
   {{ end }}
 </body>
-
 </html>

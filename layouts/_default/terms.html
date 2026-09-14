@@ -7,9 +7,9 @@
     {{ range .Data.Terms }}
     <article class="content-card">
       <h3><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></h3>
-      <p>共有 {{ .Count }} 篇文章</p>
+      <p>{{ i18n "articles_count" (dict "Count" .Count) | default (printf "%d posts" .Count) }}</p>
       <div class="card-footer">
-        <a href="{{ .Page.RelPermalink }}" class="read-more">查看该标签 →</a>
+        <a href="{{ .Page.RelPermalink }}" class="read-more">{{ i18n "view_tag" | default "View tag →" }}</a>
       </div>
     </article>
     {{ end }}

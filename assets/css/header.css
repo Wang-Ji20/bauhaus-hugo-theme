@@ -59,6 +59,52 @@ header.site-header.clean-border {
     background-color: var(--red);
 }
 
+/* Bauhaus Language Switcher */
+.lang-switcher,
+.lang-links {
+    display: inline-flex;
+    align-items: center;
+    border: var(--border-medium);
+    padding: 1px;
+    background-color: var(--bg);
+    margin-left: 8px;
+    gap: 0;
+}
+
+.lang-item,
+.lang-link {
+    display: inline-block;
+    padding: 3px 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-item:hover,
+.lang-link:hover {
+    background-color: var(--paper-tint);
+    color: var(--red);
+}
+
+.lang-item.active,
+.lang-link.active {
+    background-color: var(--ink);
+    color: var(--paper-tint);
+    cursor: default;
+    pointer-events: none;
+}
+
+.lang-item.active:hover,
+.lang-link.active:hover {
+    color: var(--paper-tint);
+    background-color: var(--ink);
+}
+
 /* Academic Header Variant */
 .academic-header {
     width: 100%;

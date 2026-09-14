@@ -1,13 +1,11 @@
 baseURL = '/'
-title = '林亦舟'
-locale = 'zh-CN'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
 
 [params]
-author = '林亦舟'
-bio = '写代码，读论文，偶尔看话剧，最近在玩一款很难的文字游戏。这里记录我在做的和喜欢的事情。'
 email = 'yizhou@mail.edu'
 github = 'https://github.com'
-footerNote = '网格系统 · 12 栏 · 原色'
+math = true
 
 [markup]
 [markup.goldmark]
@@ -15,40 +13,119 @@ footerNote = '网格系统 · 12 栏 · 原色'
 unsafe = true
 [markup.goldmark.parser]
 [markup.goldmark.parser.attribute]
-enabled = true
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)'], ['$', '$']]
 [markup.tableOfContents]
 startLevel = 2
 endLevel = 4
 ordered = false
 
-[menu]
-[[menu.main]]
+[languages]
+[languages.en]
+locale = 'en-US'
+label = 'English'
+weight = 1
+title = 'Yizhou Lin'
+
+[languages.en.params]
+author = 'Yizhou Lin'
+bio = 'Coding, reading papers, occasionally watching avant-garde theater, and playing word games. Documenting my work and interests here.'
+footerNote = 'Grid System · 12 Columns · Bauhaus'
+
+[[languages.en.menus.main]]
 identifier = 'academic'
-name = '学术主页'
+name = 'Academic'
+pageRef = '/academic'
 url = '/academic/'
 weight = 10
-[[menu.main]]
+
+[[languages.en.menus.main]]
 identifier = 'publications'
-name = '研究出版'
+name = 'Publications'
+pageRef = '/publications'
 url = '/publications/'
 weight = 20
-[[menu.main]]
+
+[[languages.en.menus.main]]
 identifier = 'portfolio'
-name = '作品集'
+name = 'Portfolio'
+pageRef = '/portfolio'
 url = '/portfolio/'
 weight = 30
-[[menu.main]]
+
+[[languages.en.menus.main]]
 identifier = 'blog'
 name = 'Blog'
+pageRef = '/blog'
 url = '/blog/'
 weight = 40
-[[menu.main]]
+
+[[languages.en.menus.main]]
 identifier = 'tools'
-name = '小工具'
+name = 'Tools'
+pageRef = '/tools'
 url = '/tools/'
 weight = 50
-[[menu.main]]
+
+[[languages.en.menus.main]]
+identifier = 'interests'
+name = 'Interests'
+pageRef = '/interests'
+url = '/interests/'
+weight = 60
+
+[languages.zh]
+locale = 'zh-CN'
+label = '中文'
+weight = 2
+title = '林亦舟'
+
+[languages.zh.params]
+author = '林亦舟'
+bio = '写代码，读论文，偶尔看话剧，最近在玩一款很难的文字游戏。这里记录我在做的和喜欢的事情。'
+footerNote = '网格系统 · 12 栏 · 原色'
+
+[[languages.zh.menus.main]]
+identifier = 'academic'
+name = '学术主页'
+pageRef = '/academic'
+url = '/zh/academic/'
+weight = 10
+
+[[languages.zh.menus.main]]
+identifier = 'publications'
+name = '研究出版'
+pageRef = '/publications'
+url = '/zh/publications/'
+weight = 20
+
+[[languages.zh.menus.main]]
+identifier = 'portfolio'
+name = '作品集'
+pageRef = '/portfolio'
+url = '/zh/portfolio/'
+weight = 30
+
+[[languages.zh.menus.main]]
+identifier = 'blog'
+name = 'Blog'
+pageRef = '/blog'
+url = '/zh/blog/'
+weight = 40
+
+[[languages.zh.menus.main]]
+identifier = 'tools'
+name = '小工具'
+pageRef = '/tools'
+url = '/zh/tools/'
+weight = 50
+
+[[languages.zh.menus.main]]
 identifier = 'interests'
 name = '兴趣'
-url = '/interests/'
+pageRef = '/interests'
+url = '/zh/interests/'
 weight = 60

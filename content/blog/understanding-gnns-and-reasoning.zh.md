@@ -3,6 +3,7 @@ title: "理解图神经网络与多智能体可验证推理"
 date: 2026-09-14
 tags: ["LLM Reasoning", "GNN", "Alignment"]
 description: "借鉴 Distill 风格与包豪斯几何网格，剖析消息传递机制如何为多智能体推理系统提供坚实的可验证性基础。"
+math: true
 ---
 
 随着大语言模型（LLM）推理能力的增强，如何使多智能体协作网络在复杂推理任务中保持对齐并避免幻觉，成为了一个核心课题[^1]。本文借鉴经典的图神经网络（Graph Neural Networks, GNN）视角[^2]，探讨如何通过结构化的几何拓扑约束来规范多智能体交互。
@@ -19,7 +20,13 @@ description: "借鉴 Distill 风格与包豪斯几何网格，剖析消息传递
 
 ## 2. 消息传递范式与几何约束
 
-图神经网络最核心的运算是**消息传递**（Message Passing）。在每一层迭代中，每个节点 $v_i$ 汇聚其邻居节点 $\mathcal{N}(v_i)$ 的状态信息：
+图神经网络最核心的运算是**消息传递**（Message Passing）。在每一层迭代 $k$ 中，每个节点 $v_i$ 汇聚其邻居节点 $\mathcal{N}(v_i)$ 的隐藏状态 $\mathbf{h}_u^{(k-1)}$ 并更新自身表征：
+
+$$
+\mathbf{h}_{v_i}^{(k)} = \sigma \left( \mathbf{W}_k \cdot \sum_{u \in \mathcal{N}(v_i)} \frac{\mathbf{h}_u^{(k-1)}}{|\mathcal{N}(v_i)|} + \mathbf{B}_k \cdot \mathbf{h}_{v_i}^{(k-1)} \right)
+$$
+
+其中 $\sigma(\cdot)$ 为非线性激活函数，$\mathbf{W}_k$ 与 $\mathbf{B}_k$ 分别为邻居变换与自环转移参数矩阵。
 
 ```python
 def message_passing(nodes, edges):
@@ -40,7 +47,13 @@ def message_passing(nodes, edges):
 
 ### 2.2 验证性门控机制
 
-引入验证门控（Verification Gate）能够有效过滤噪声。当某一个协作节点的论证置信度低于先验阈值时，边权重自动衰减至零，从而阻止错误信念在整个认知网络中扩散。
+引入验证门控（Verification Gate）能够有效过滤噪声。协作节点的注意权重 $\alpha_{ij}$ 可定义为：
+
+$$
+\alpha_{ij} = \frac{\exp\left(\mathrm{LeakyReLU}\left(\mathbf{a}^\top [\mathbf{W}\mathbf{h}_i \,\|\, \mathbf{W}\mathbf{h}_j]\right)\right)}{\sum_{k \in \mathcal{N}(i)} \exp\left(\mathrm{LeakyReLU}\left(\mathbf{a}^\top [\mathbf{W}\mathbf{h}_i \,\|\, \mathbf{W}\mathbf{h}_k]\right)\right)}
+$$
+
+当某一个协作节点的论证置信度低于先验阈值时，边权重自动衰减至零，从而阻止错误信念在整个认知网络中扩散。
 
 ## 3. 智能体推理图与对齐
 

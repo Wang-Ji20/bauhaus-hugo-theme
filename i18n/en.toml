@@ -1,0 +1,129 @@
+[external_links]
+other = "External Links"
+
+[email]
+other = "Email"
+
+[site_nav]
+other = "Site Navigation"
+
+[home]
+other = "Home"
+
+[back_to_home]
+other = "Back to Home"
+
+[article]
+other = "Article"
+
+[reading_time]
+other = "About {{ .Count }} min read"
+
+[toc_label]
+other = "Table of Contents"
+
+[toc_title]
+other = "Navigation"
+
+[mobile_toc]
+other = "📑 Click to view table of contents"
+
+[sidenotes_label]
+other = "Notes & Sidenotes"
+
+[sidenotes_title]
+other = "Sidenotes & References"
+
+[read_details]
+other = "Read details →"
+
+[enter_reading]
+other = "Read post →"
+
+[articles_count]
+other = "{{ .Count }} posts"
+
+[view_tag]
+other = "View tag →"
+
+[academic_title]
+other = "Academic"
+
+[academic_interests]
+other = "Research Interests"
+
+[academic_education]
+other = "Education"
+
+[academic_bio]
+other = "Biography"
+
+[academic_links]
+other = "Related Links"
+
+[academic_contact]
+other = "Contact: "
+
+[alt_aria]
+other = "View accessibility description"
+
+[alt_title]
+other = "Toggle image description"
+
+[alt_panel_aria]
+other = "Image alternative text description"
+
+[alt_label]
+other = "Image Accessibility Description / Alt Description"
+
+[portal_section_aria]
+other = "Main Sections"
+
+[explore_heading]
+other = "Explore"
+
+[portal_count]
+other = "6 Sections"
+
+[portal_academic_title]
+other = "Academic"
+
+[portal_academic_desc]
+other = "Education & research background, in brief"
+
+[portal_publications_title]
+other = "Publications"
+
+[portal_publications_desc]
+other = "Published and submitted papers"
+
+[portal_portfolio_title]
+other = "Portfolio"
+
+[portal_portfolio_desc]
+other = "Engineering projects made with care"
+
+[portal_blog_title]
+other = "Blog"
+
+[portal_blog_desc]
+other = "Paper notes and essays"
+
+[portal_tools_title]
+other = "Tools"
+
+[portal_tools_desc]
+other = "Handy utilities to solve daily hurdles"
+
+[portal_interests_title]
+other = "Interests"
+
+[portal_interests_desc]
+other = "Theater, games, and side interests"
+
+[enter_arrow]
+other = "Enter →"
+
+[self_intro_aria]
+other = "Introduction"
+

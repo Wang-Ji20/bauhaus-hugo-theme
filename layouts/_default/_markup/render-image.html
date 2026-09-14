@@ -3,14 +3,14 @@
     <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async" {{ with .Title
       }}title="{{ . }}" {{ end }}>
     {{ with .Text }}
-    <button type="button" class="alt-toggle-btn" aria-expanded="false" aria-label="查看无障碍描述" title="切换显示图片描述">
+    <button type="button" class="alt-toggle-btn" aria-expanded="false" aria-label="{{ i18n "alt_aria" | default "View accessibility description" }}" title="{{ i18n "alt_title" | default "Toggle image description" }}">
       <span aria-hidden="true">ALT ◩</span>
     </button>
     {{ end }}
   </div>
   {{ with .Text }}
-  <div class="alt-panel" role="region" aria-label="图片替代文本描述" tabindex="-1">
-    <span class="alt-panel-label">图片无障碍描述 / Alt Description</span>
+  <div class="alt-panel" role="region" aria-label="{{ i18n "alt_panel_aria" | default "Image alternative text description" }}" tabindex="-1">
+    <span class="alt-panel-label">{{ i18n "alt_label" | default "Image Accessibility Description / Alt Description" }}</span>
     <p>{{ . }}</p>
   </div>
   {{ end }}

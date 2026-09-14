@@ -1,0 +1,129 @@
+[external_links]
+other = "外部链接"
+
+[email]
+other = "邮箱"
+
+[site_nav]
+other = "网站导航"
+
+[home]
+other = "首页"
+
+[back_to_home]
+other = "返回主页"
+
+[article]
+other = "文章"
+
+[reading_time]
+other = "约 {{ .Count }} 分钟阅读"
+
+[toc_label]
+other = "文章目录"
+
+[toc_title]
+other = "目录导航"
+
+[mobile_toc]
+other = "📑 点击查看文章目录"
+
+[sidenotes_label]
+other = "文献与边注"
+
+[sidenotes_title]
+other = "边注与引用"
+
+[read_details]
+other = "阅读详情 →"
+
+[enter_reading]
+other = "进入阅读 →"
+
+[articles_count]
+other = "共有 {{ .Count }} 篇文章"
+
+[view_tag]
+other = "查看该标签 →"
+
+[academic_title]
+other = "学术主页"
+
+[academic_interests]
+other = "研究方向"
+
+[academic_education]
+other = "教育背景"
+
+[academic_bio]
+other = "简介"
+
+[academic_links]
+other = "相关链接"
+
+[academic_contact]
+other = "联系方式："
+
+[alt_aria]
+other = "查看无障碍描述"
+
+[alt_title]
+other = "切换显示图片描述"
+
+[alt_panel_aria]
+other = "图片替代文本描述"
+
+[alt_label]
+other = "图片无障碍描述 / Alt Description"
+
+[portal_section_aria]
+other = "主要板块"
+
+[explore_heading]
+other = "走走看看"
+
+[portal_count]
+other = "6 个板块"
+
+[portal_academic_title]
+other = "学术主页"
+
+[portal_academic_desc]
+other = "教育背景与研究方向，简单版本"
+
+[portal_publications_title]
+other = "研究出版"
+
+[portal_publications_desc]
+other = "发表和在投的论文"
+
+[portal_portfolio_title]
+other = "作品集"
+
+[portal_portfolio_desc]
+other = "写着玩、也认真做的工程项目"
+
+[portal_blog_title]
+other = "Blog"
+
+[portal_blog_desc]
+other = "论文笔记与随笔"
+
+[portal_tools_title]
+other = "小工具"
+
+[portal_tools_desc]
+other = "解决自己麻烦的小东西"
+
+[portal_interests_title]
+other = "兴趣栏目"
+
+[portal_interests_desc]
+other = "戏剧、游戏与其他不务正业"
+
+[enter_arrow]
+other = "进入 →"
+
+[self_intro_aria]
+other = "自我介绍"
+

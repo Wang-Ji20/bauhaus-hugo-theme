@@ -1,11 +1,11 @@
 {{ define "main" }}
 <article class="wrap-distill distill-container">
   <header class="distill-header">
-    <div class="distill-section-tag">{{ .Section | default "文章" }}</div>
+    <div class="distill-section-tag">{{ .Section | default (i18n "article" | default "Article") }}</div>
     <h1 class="distill-title">{{ .Title }}</h1>
     <div class="distill-meta">
       {{ if .Date }}<span>🗓 {{ .Date.Format "2006-01-02" }}</span>{{ end }}
-      <span>⏱ 约 {{ .ReadingTime }} 分钟阅读</span>
+      <span>⏱ {{ i18n "reading_time" (dict "Count" .ReadingTime) | default (printf "约 %d 分钟阅读" .ReadingTime) }}</span>
       {{ with .Params.tags }}
       <span>🏷 {{ delimit . " · " }}</span>
       {{ end }}
@@ -14,10 +14,10 @@
 
   <div class="distill-grid">
     <!-- Left Column: Table of Contents (Desktop Sticky) -->
-    <aside class="distill-left" aria-label="文章目录">
+    <aside class="distill-left" aria-label="{{ i18n "toc_label" | default "Table of Contents" }}">
       {{ if .TableOfContents }}
       <div class="distill-toc">
-        <div class="distill-toc-title">目录导航</div>
+        <div class="distill-toc-title">{{ i18n "toc_title" | default "Navigation" }}</div>
         {{ .TableOfContents }}
       </div>
       {{ end }}
@@ -28,7 +28,7 @@
       <!-- Mobile / Tablet Collapsible TOC -->
       {{ if .TableOfContents }}
       <details class="mobile-toc-details">
-        <summary><span>📑 点击查看文章目录</span> <span>▾</span></summary>
+        <summary><span>{{ i18n "mobile_toc" | default "📑 Click to view table of contents" }}</span> <span>▾</span></summary>
         {{ .TableOfContents }}
       </details>
       {{ end }}
@@ -39,8 +39,8 @@
     </section>
 
     <!-- Right Column: Sidenotes & References (Desktop Sticky) -->
-    <aside class="distill-right" aria-label="文献与边注">
-      <div class="distill-right-header">边注与引用</div>
+    <aside class="distill-right" aria-label="{{ i18n "sidenotes_label" | default "Notes & Sidenotes" }}">
+      <div class="distill-right-header">{{ i18n "sidenotes_title" | default "Sidenotes & References" }}</div>
       <!-- Dynamically populated from article footnotes and margin-notes -->
     </aside>
   </div>

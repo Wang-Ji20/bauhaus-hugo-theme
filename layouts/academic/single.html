@@ -1,8 +1,8 @@
 {{ define "header" }}
 <div class="wrap-reading">
   <header class="academic-header">
-    <a class="back" href="{{ "/" | relURL }}">← 返回主页</a>
-    <span class="section-label">学术主页</span>
+    <span class="section-label">{{ i18n "academic_title" | default "Academic" }}</span>
+    {{ partial "language-switcher.html" . }}
   </header>
 </div>
 {{ end }}
@@ -10,13 +10,13 @@
 {{ define "main" }}
 <div class="wrap-reading academic-page">
   <div class="title-block">
-    <h1>{{ .Params.name | default site.Params.author | default "林亦舟" }}</h1>
-    <p>{{ .Params.affiliation | default "某大学计算机学院 · 硕士二年级" }}</p>
+    <h1>{{ .Params.name | default site.Params.author }}</h1>
+    <p>{{ .Params.affiliation }}</p>
   </div>
 
   {{ with .Params.interests }}
   <div class="row">
-    <h2>研究方向</h2>
+    <h2>{{ i18n "academic_interests" | default "Research Interests" }}</h2>
     <div class="content interest-tags">
       {{ range . }}
       <span class="tag-chip">{{ . }}</span>
@@ -27,7 +27,7 @@
 
   {{ with .Params.education }}
   <div class="row">
-    <h2>教育背景</h2>
+    <h2>{{ i18n "academic_education" | default "Education" }}</h2>
     <div class="content">
       {{ range . }}
       <div class="edu-item">
@@ -42,7 +42,7 @@
 
   {{ if .Content }}
   <div class="row">
-    <h2>简介</h2>
+    <h2>{{ i18n "academic_bio" | default "Biography" }}</h2>
     <div class="content">
       {{ .Content }}
     </div>
@@ -51,12 +51,12 @@
 
   {{ with .Params.links }}
   <div class="row">
-    <h2>相关链接</h2>
+    <h2>{{ i18n "academic_links" | default "Related Links" }}</h2>
     <div class="content">
       <ul>
         {{ range . }}
         <li>
-          <a href="{{ .url }}" {{ if .external }}target="_blank" rel="noopener" {{ end }}>
+          <a href="{{ .url | relLangURL }}" {{ if .external }}target="_blank" rel="noopener" {{ end }}>
             {{ .title }} {{ if .external }}↗{{ else }}→{{ end }}
           </a>
         </li>
@@ -71,8 +71,7 @@
 {{ define "footer" }}
 <div class="wrap-reading footer-wrap">
   <footer class="academic-contact-footer">
-    联系方式：<a href="mailto:{{ .Params.email | default site.Params.email }}">{{ .Params.email | default site.Params.email
-      }}</a>
+    {{ i18n "academic_contact" | default "Contact: " }}<a href="mailto:{{ .Params.email | default site.Params.email }}">{{ .Params.email | default site.Params.email }}</a>
   </footer>
 </div>
 {{ end }}

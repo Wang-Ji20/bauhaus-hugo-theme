@@ -15,7 +15,7 @@
       {{ with .Params.authors }}<div class="authors">{{ delimit . ", " }}</div>{{ end }}
       <div class="pub-summary">{{ .Summary }}</div>
       <div class="links">
-        <a href="{{ .RelPermalink }}">阅读详情 →</a>
+        <a href="{{ .RelPermalink }}">{{ i18n "read_details" | default "Read details →" }}</a>
         {{ with .Params.pdf }}<a href="{{ . }}" target="_blank" rel="noopener">PDF ↗</a>{{ end }}
         {{ with .Params.code }}<a href="{{ . }}" target="_blank" rel="noopener">Code ↗</a>{{ end }}
       </div>
@@ -35,7 +35,7 @@
         <p>{{ .Summary | plainify | truncate 120 }}</p>
       </div>
       <div class="card-footer">
-        <a href="{{ .RelPermalink }}" class="read-more">进入阅读 →</a>
+        <a href="{{ .RelPermalink }}" class="read-more">{{ i18n "enter_reading" | default "Read post →" }}</a>
       </div>
     </article>
     {{ end }}
