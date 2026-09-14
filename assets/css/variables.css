@@ -2,6 +2,7 @@
     /* Bauhaus Palette */
     --paper: #f2efe7;
     --paper-tint: #e8e4d9;
+    --bg: var(--paper);
     --ink: #15130f;
     --ink-light: rgba(21, 19, 15, 0.65);
     --ink-faint: rgba(21, 19, 15, 0.12);

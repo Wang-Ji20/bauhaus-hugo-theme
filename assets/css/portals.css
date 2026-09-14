@@ -1,4 +1,8 @@
-/* Portal Grid Section */
+/* ==========================================================================
+   Portal Grid Section & Bauhaus Cards
+   ========================================================================== */
+
+/* Section Layout */
 .portal-section {
     padding: 0 0 100px;
 }
@@ -15,13 +19,16 @@
     font-weight: 700;
     letter-spacing: 0.02em;
     text-transform: uppercase;
+    color: var(--ink);
 }
 
 .portal-head span {
     font-size: 13px;
-    opacity: 0.6;
+    font-family: var(--font-mono);
+    color: var(--ink-light);
 }
 
+/* 6-Column Grid System */
 .portal-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -29,7 +36,19 @@
     gap: 16px;
 }
 
+/* ==========================================================================
+   Base Card Component (.portal)
+   ========================================================================== */
 .portal {
+    /* Scoped theme variables with sensible defaults */
+    --card-bg: var(--white);
+    --card-text: var(--ink);
+    --card-text-muted: var(--ink-light);
+    --card-accent: var(--red);
+    --card-shadow: var(--ink);
+
+    background-color: var(--card-bg);
+    color: var(--card-text);
     border: var(--border-thick);
     padding: 26px;
     position: relative;
@@ -37,37 +56,35 @@
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-    color: var(--ink);
     cursor: pointer;
+    text-decoration: none;
+    outline: none;
+
+    /* Tactile transition for neo-brutalist interaction */
+    transition:
+        transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+        box-shadow 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+        border-color 0.18s ease;
 }
 
-.portal:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 4px 4px 0px var(--ink);
-}
-
-.portal:focus-visible {
-    transform: translate(-4px, -4px);
-    outline: 3px solid var(--ink);
-    box-shadow: 6px 6px 0px var(--red);
-}
-
+/* Headings & Typography */
 .portal h3 {
     font-family: var(--font-display);
     font-weight: 900;
     font-size: 24px;
     line-height: 1.1;
+    color: var(--card-text);
+    transition: color var(--trans-fast);
 }
 
 .portal p {
     font-size: 13.5px;
     font-weight: 500;
     margin-top: 8px;
-    max-width: 24ch;
+    max-width: 26ch;
     line-height: 1.5;
+    color: var(--card-text-muted);
+    transition: color var(--trans-fast);
 }
 
 .portal .go {
@@ -75,9 +92,16 @@
     font-weight: 700;
     align-self: flex-start;
     margin-top: 10px;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--card-accent);
+    transition:
+        transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+        color var(--trans-fast);
 }
 
+/* Bauhaus Decorative Background Geometry */
 .portal .deco {
     position: absolute;
     right: -30px;
@@ -86,51 +110,135 @@
     height: 120px;
     border-radius: 50%;
     border: 3px solid currentColor;
-    opacity: 0.2;
+    opacity: 0.15;
     pointer-events: none;
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
 }
 
-/* Color & Grid Layout Rules */
+/* ==========================================================================
+   Interactive States (:hover, :active, :focus-visible)
+   Ensures text color contrast is NEVER corrupted on hover.
+   ========================================================================== */
+.portal:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0px var(--card-shadow);
+    color: var(--card-text);
+}
+
+.portal:hover h3 {
+    color: var(--card-text);
+}
+
+.portal:hover p {
+    color: var(--card-text-muted);
+}
+
+.portal:hover .go {
+    color: var(--card-accent);
+    transform: translateX(5px);
+}
+
+.portal:hover .deco {
+    transform: scale(1.08);
+    opacity: 0.25;
+}
+
+.portal:active {
+    transform: translate(-1px, -1px);
+    box-shadow: 1px 1px 0px var(--card-shadow);
+}
+
+.portal:focus-visible {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0px var(--card-shadow);
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    color: var(--card-text);
+}
+
+.portal:focus-visible h3 {
+    color: var(--card-text);
+}
+
+.portal:focus-visible p {
+    color: var(--card-text-muted);
+}
+
+.portal:focus-visible .go {
+    color: var(--card-accent);
+}
+
+/* ==========================================================================
+   Card Themes & Grid Placement
+   Strict WCAG AAA/AA Contrast Ratios across all cards
+   ========================================================================== */
+
+/* 1. Academic (Row 1, Cols 1-3) - Cobalt Blue */
 .p-academic {
     grid-column: 1 / 4;
     grid-row: 1 / 2;
-    background-color: var(--blue);
-    color: var(--white);
+    --card-bg: var(--blue);
+    --card-text: #ffffff;
+    --card-text-muted: rgba(255, 255, 255, 0.88);
+    --card-accent: var(--white);
+    --card-shadow: var(--ink);
 }
 
+/* 2. Publications (Row 1, Cols 4-6) - Bauhaus Red */
 .p-pub {
     grid-column: 4 / 7;
     grid-row: 1 / 2;
-    background-color: var(--red);
-    color: var(--white);
+    --card-bg: var(--red);
+    --card-text: #ffffff;
+    --card-text-muted: rgba(255, 255, 255, 0.9);
+    --card-accent: #ffffff;
+    --card-shadow: var(--ink);
 }
 
+/* 3. Portfolio (Row 2, Cols 1-2) - Bauhaus Yellow */
 .p-portfolio {
     grid-column: 1 / 3;
     grid-row: 2 / 3;
-    background-color: var(--yellow);
-    color: var(--ink);
+    --card-bg: var(--yellow);
+    --card-text: var(--ink);
+    --card-text-muted: rgba(21, 19, 15, 0.82);
+    --card-accent: var(--ink);
+    --card-shadow: var(--ink);
 }
 
+/* 4. Blog (Row 2, Cols 3-4) - Crisp White */
 .p-blog {
     grid-column: 3 / 5;
     grid-row: 2 / 3;
-    background-color: var(--white);
-    color: var(--ink);
+    --card-bg: var(--white);
+    --card-text: var(--ink);
+    --card-text-muted: var(--ink-light);
+    --card-accent: var(--ink);
+    --card-shadow: var(--ink);
 }
 
+/* 5. Tools (Row 2, Cols 5-6) - Warm Sand Paper-Tint */
 .p-tools {
     grid-column: 5 / 7;
     grid-row: 2 / 3;
-    background-color: var(--purple);
-    color: var(--white);
+    --card-bg: var(--paper-tint);
+    --card-text: var(--ink);
+    --card-text-muted: var(--ink-light);
+    --card-accent: var(--ink);
+    --card-shadow: var(--ink);
 }
 
+/* 6. Interests (Row 3, Cols 1-6) - Bauhaus Deep Ink (High Contrast) */
 .p-interest {
     grid-column: 1 / 7;
     grid-row: 3 / 4;
-    background-color: var(--ink);
-    color: var(--paper);
+    --card-bg: var(--ink);
+    --card-text: #ffffff;
+    --card-text-muted: #e8e4d9;
+    --card-accent: var(--white);
+    --card-shadow: var(--red);
     display: flex;
     flex-direction: row;
     align-items: flex-end;
@@ -141,10 +249,17 @@
     font-size: 32px;
 }
 
+.p-interest p {
+    max-width: 40ch;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
 @media (max-width: 820px) {
     .portal-grid {
         grid-template-columns: 1fr 1fr;
-        grid-auto-rows: 180px;
+        grid-auto-rows: 190px;
     }
     .p-academic,
     .p-pub,
@@ -161,12 +276,24 @@
         align-items: flex-start;
         gap: 12px;
     }
+    .p-interest h3 {
+        font-size: 26px;
+    }
 }
 
 @media (max-width: 520px) {
     .portal-grid {
         grid-template-columns: 1fr;
+        grid-auto-rows: auto;
     }
+    .portal {
+        min-height: 170px;
+    }
+    .p-academic,
+    .p-pub,
+    .p-portfolio,
+    .p-blog,
+    .p-tools,
     .p-interest {
         grid-column: span 1 !important;
     }
