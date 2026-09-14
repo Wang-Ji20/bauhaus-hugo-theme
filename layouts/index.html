@@ -1,0 +1,63 @@
+{{ define "main" }}
+<section class="hero" aria-label="自我介绍">
+  <div class="wrap hero-grid">
+    <h1 class="hero-title">{{ with .Params.hero_title }}{{ . | safeHTML }}{{ else }}你好,<br>我是{{ site.Params.author |
+      default "林亦舟" }}。{{ end }}</h1>
+    <p class="hero-sub">{{ with .Params.hero_sub }}{{ . }}{{ else }}{{ site.Params.bio }}{{ end }}</p>
+    <div class="shape circle" aria-hidden="true"></div>
+    <div class="shape triangle" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="portal-section" aria-label="主要板块">
+  <div class="wrap">
+    <div class="portal-head">
+      <h2>走走看看</h2>
+      <span>6 个板块</span>
+    </div>
+    <div class="portal-grid">
+      <a class="portal p-academic" href="{{ "/academic/" | relURL }}" aria-label="学术主页">
+        <h3>学术主页</h3>
+        <div>
+          <p>教育背景与研究方向，简单版本</p><span class="go" aria-hidden="true">进入 →</span>
+        </div>
+        <div class="deco" aria-hidden="true"></div>
+      </a>
+      <a class="portal p-pub" href="{{ "/publications/" | relURL }}" aria-label="研究出版">
+        <h3>研究出版</h3>
+        <div>
+          <p>发表和在投的论文</p><span class="go" aria-hidden="true">进入 →</span>
+        </div>
+        <div class="deco" aria-hidden="true"></div>
+      </a>
+      <a class="portal p-portfolio" href="{{ "/portfolio/" | relURL }}" aria-label="作品集">
+        <h3>作品集</h3>
+        <div>
+          <p>写着玩、也认真做的工程项目</p><span class="go" aria-hidden="true">进入 →</span>
+        </div>
+        <div class="deco" aria-hidden="true"></div>
+      </a>
+      <a class="portal p-blog" href="{{ "/blog/" | relURL }}" aria-label="Blog">
+        <h3>Blog</h3>
+        <div>
+          <p>论文笔记与随笔</p><span class="go" aria-hidden="true">进入 →</span>
+        </div>
+        <div class="deco" aria-hidden="true"></div>
+      </a>
+      <a class="portal p-tools" href="{{ "/tools/" | relURL }}" aria-label="小工具">
+        <h3>小工具</h3>
+        <div>
+          <p>解决自己麻烦的小东西</p><span class="go" aria-hidden="true">进入 →</span>
+        </div>
+        <div class="deco" aria-hidden="true"></div>
+      </a>
+      <a class="portal p-interest" href="{{ "/interests/" | relURL }}" aria-label="兴趣栏目">
+        <h3>兴趣栏目</h3>
+        <div>
+          <p>戏剧、游戏与其他不务正业</p><span class="go" aria-hidden="true">进入 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+{{ end }}

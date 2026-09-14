@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="section-hero">
+    <h1>{{ .Title }}</h1>
+  </section>
+  <div class="cards-grid">
+    {{ range .Data.Terms }}
+    <article class="content-card">
+      <h3><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></h3>
+      <p>共有 {{ .Count }} 篇文章</p>
+      <div class="card-footer">
+        <a href="{{ .Page.RelPermalink }}" class="read-more">查看该标签 →</a>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

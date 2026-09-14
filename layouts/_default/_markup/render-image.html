@@ -1,0 +1,20 @@
+<figure class="bauhaus-figure">
+  <div class="bauhaus-figure-container">
+    <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async" {{ with .Title
+      }}title="{{ . }}" {{ end }}>
+    {{ with .Text }}
+    <button type="button" class="alt-toggle-btn" aria-expanded="false" aria-label="查看无障碍描述" title="切换显示图片描述">
+      <span aria-hidden="true">ALT ◩</span>
+    </button>
+    {{ end }}
+  </div>
+  {{ with .Text }}
+  <div class="alt-panel" role="region" aria-label="图片替代文本描述" tabindex="-1">
+    <span class="alt-panel-label">图片无障碍描述 / Alt Description</span>
+    <p>{{ . }}</p>
+  </div>
+  {{ end }}
+  {{ with .Title }}
+  <figcaption>{{ . }}</figcaption>
+  {{ end }}
+</figure>

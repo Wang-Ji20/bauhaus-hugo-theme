@@ -1,0 +1,45 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="section-hero">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="section-content">{{ . }}</div>{{ end }}
+  </section>
+
+  {{ if eq .Section "publications" }}
+  <div class="cards-stacked">
+    {{ range .Pages }}
+    <article class="pub-item">
+      {{ with .Params.venue }}<span class="venue-badge">{{ . }}</span>{{ end }}
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      {{ with .Params.authors }}<div class="authors">{{ delimit . ", " }}</div>{{ end }}
+      <div class="pub-summary">{{ .Summary }}</div>
+      <div class="links">
+        <a href="{{ .RelPermalink }}">阅读详情 →</a>
+        {{ with .Params.pdf }}<a href="{{ . }}" target="_blank" rel="noopener">PDF ↗</a>{{ end }}
+        {{ with .Params.code }}<a href="{{ . }}" target="_blank" rel="noopener">Code ↗</a>{{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  {{ else }}
+  <div class="cards-grid">
+    {{ range .Pages }}
+    <article class="content-card">
+      <div>
+        <div class="card-meta">
+          {{ if .Date }}<span>{{ .Date.Format "2006-01-02" }}</span>{{ end }}
+          {{ with .Params.tags }}<span>{{ index . 0 }}</span>{{ end }}
+        </div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Summary | plainify | truncate 120 }}</p>
+      </div>
+      <div class="card-footer">
+        <a href="{{ .RelPermalink }}" class="read-more">进入阅读 →</a>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}

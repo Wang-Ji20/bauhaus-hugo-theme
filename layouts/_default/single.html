@@ -1,0 +1,48 @@
+{{ define "main" }}
+<article class="wrap-distill distill-container">
+  <header class="distill-header">
+    <div class="distill-section-tag">{{ .Section | default "文章" }}</div>
+    <h1 class="distill-title">{{ .Title }}</h1>
+    <div class="distill-meta">
+      {{ if .Date }}<span>🗓 {{ .Date.Format "2006-01-02" }}</span>{{ end }}
+      <span>⏱ 约 {{ .ReadingTime }} 分钟阅读</span>
+      {{ with .Params.tags }}
+      <span>🏷 {{ delimit . " · " }}</span>
+      {{ end }}
+    </div>
+  </header>
+
+  <div class="distill-grid">
+    <!-- Left Column: Table of Contents (Desktop Sticky) -->
+    <aside class="distill-left" aria-label="文章目录">
+      {{ if .TableOfContents }}
+      <div class="distill-toc">
+        <div class="distill-toc-title">目录导航</div>
+        {{ .TableOfContents }}
+      </div>
+      {{ end }}
+    </aside>
+
+    <!-- Middle Column: Main Content -->
+    <section class="distill-middle">
+      <!-- Mobile / Tablet Collapsible TOC -->
+      {{ if .TableOfContents }}
+      <details class="mobile-toc-details">
+        <summary><span>📑 点击查看文章目录</span> <span>▾</span></summary>
+        {{ .TableOfContents }}
+      </details>
+      {{ end }}
+
+      <div class="article-body">
+        {{ .Content }}
+      </div>
+    </section>
+
+    <!-- Right Column: Sidenotes & References (Desktop Sticky) -->
+    <aside class="distill-right" aria-label="文献与边注">
+      <div class="distill-right-header">边注与引用</div>
+      <!-- Dynamically populated from article footnotes and margin-notes -->
+    </aside>
+  </div>
+</article>
+{{ end }}

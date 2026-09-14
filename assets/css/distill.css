@@ -1,0 +1,260 @@
+/* Distill-Style 3-Column Article Layout */
+
+.distill-container {
+    padding: 40px 32px 80px;
+}
+
+/* Header & Metadata */
+.distill-header {
+    border-bottom: var(--border-thick);
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+}
+
+.distill-section-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    background-color: var(--ink);
+    color: var(--paper);
+    margin-bottom: 16px;
+}
+
+.distill-title {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.05;
+    margin-bottom: 18px;
+}
+
+.distill-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 13.5px;
+    color: var(--ink-light);
+    font-weight: 500;
+}
+
+.distill-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Grid for Desktop (1.3x Wider Distill Layout) */
+.distill-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+}
+
+.distill-grid.has-sidenotes {
+    grid-template-columns: 270px minmax(0, 1fr) 300px;
+    gap: 46px;
+}
+
+/* Left Column: Sticky Bauhaus Table of Contents */
+.distill-left {
+    position: sticky;
+    top: 32px;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+}
+
+.distill-toc {
+    border-left: var(--border-medium);
+    padding-left: 16px;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.distill-toc-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+}
+
+.distill-toc-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: var(--red);
+    display: inline-block;
+}
+
+.distill-toc nav {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.distill-toc nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.distill-toc nav li {
+    margin-bottom: 10px;
+    line-height: 1.4;
+    width: 100%;
+}
+
+.distill-toc nav li a {
+    font-size: 13px;
+    color: var(--ink-light);
+    font-weight: 500;
+    display: block;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+    padding: 2px 0;
+    transition:
+        color var(--trans-fast),
+        padding-left var(--trans-fast);
+}
+
+.distill-toc nav li a:hover,
+.distill-toc nav li a.active {
+    color: var(--blue);
+    font-weight: 700;
+    padding-left: 4px;
+}
+
+.distill-toc nav ul ul {
+    padding-left: 12px;
+    margin-top: 8px;
+    border-left: 1px solid var(--ink-faint);
+}
+
+.distill-toc nav ul ul li a {
+    font-size: 12px;
+}
+
+/* Middle Column: Core Content (1.3x Wider) */
+.distill-middle {
+    max-width: 860px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Right Column: Sidenotes & Margin References */
+.distill-right {
+    display: none;
+    position: sticky;
+    top: 32px;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-light);
+}
+
+.distill-right.has-content {
+    display: block;
+}
+
+.distill-right-header {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+}
+
+.distill-right-header::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: var(--blue);
+    display: inline-block;
+}
+
+.sidenote-item {
+    border-left: 3px solid var(--blue);
+    padding: 8px 12px;
+    margin-bottom: 20px;
+    background-color: rgba(29, 78, 137, 0.04);
+    font-size: 12.5px;
+}
+
+.sidenote-item .sidenote-num {
+    font-weight: 700;
+    color: var(--blue);
+    margin-right: 4px;
+}
+
+/* Collapsible Mobile TOC */
+.mobile-toc-details {
+    display: none;
+    border: var(--border-medium);
+    background-color: var(--paper-tint);
+    margin-bottom: 28px;
+    padding: 14px 18px;
+}
+
+.mobile-toc-details summary {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mobile-toc-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-toc-details[open] summary {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ink-faint);
+}
+
+/* Responsive Behavior for Tablet & Mobile */
+@media (max-width: 1200px) {
+    .distill-grid,
+    .distill-grid.has-sidenotes {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    .distill-left {
+        display: none;
+    }
+    .distill-right {
+        display: none !important;
+    }
+    .mobile-toc-details {
+        display: block;
+    }
+    .distill-middle {
+        max-width: 100%;
+    }
+}

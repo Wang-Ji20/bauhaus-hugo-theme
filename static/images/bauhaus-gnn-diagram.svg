@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="auto">
+  <rect width="800" height="360" fill="#F2EFE7" stroke="#15130F" stroke-width="4"/>
+  <!-- Bauhaus Grid lines -->
+  <line x1="0" y1="90" x2="800" y2="90" stroke="#15130F" stroke-width="1" stroke-dasharray="4,4" opacity="0.2"/>
+  <line x1="0" y1="180" x2="800" y2="180" stroke="#15130F" stroke-width="1" stroke-dasharray="4,4" opacity="0.2"/>
+  <line x1="0" y1="270" x2="800" y2="270" stroke="#15130F" stroke-width="1" stroke-dasharray="4,4" opacity="0.2"/>
+  <line x1="200" y1="0" x2="200" y2="360" stroke="#15130F" stroke-width="1" stroke-dasharray="4,4" opacity="0.2"/>
+  <line x1="400" y1="0" x2="400" y2="360" stroke="#15130F" stroke-width="1" stroke-dasharray="4,4" opacity="0.2"/>
+  <line x1="600" y1="0" x2="600" y2="360" stroke="#15130F" stroke-width="1" stroke-dasharray="4,4" opacity="0.2"/>
+
+  <!-- Graph Edges -->
+  <line x1="180" y1="180" x2="400" y2="100" stroke="#15130F" stroke-width="4"/>
+  <line x1="180" y1="180" x2="400" y2="260" stroke="#15130F" stroke-width="4"/>
+  <line x1="400" y1="100" x2="620" y2="180" stroke="#15130F" stroke-width="4"/>
+  <line x1="400" y1="260" x2="620" y2="180" stroke="#15130F" stroke-width="4"/>
+  <line x1="400" y1="100" x2="400" y2="260" stroke="#15130F" stroke-width="4" stroke-dasharray="8,6"/>
+
+  <!-- Node 1: Red Circle -->
+  <circle cx="180" cy="180" r="48" fill="#D62828" stroke="#15130F" stroke-width="4"/>
+  <text x="180" y="186" fill="#FFFFFF" font-family="'Archivo', sans-serif" font-size="20" font-weight="900" text-anchor="middle">v₁</text>
+
+  <!-- Node 2: Blue Square -->
+  <rect x="352" y="52" width="96" height="96" fill="#1D4E89" stroke="#15130F" stroke-width="4"/>
+  <text x="400" y="108" fill="#FFFFFF" font-family="'Archivo', sans-serif" font-size="20" font-weight="900" text-anchor="middle">v₂</text>
+
+  <!-- Node 3: Yellow Triangle -->
+  <polygon points="400,205 345,305 455,305" fill="#F2B705" stroke="#15130F" stroke-width="4"/>
+  <text x="400" y="280" fill="#15130F" font-family="'Archivo', sans-serif" font-size="20" font-weight="900" text-anchor="middle">v₃</text>
+
+  <!-- Node 4: Purple Circle -->
+  <circle cx="620" cy="180" r="48" fill="#5B3E96" stroke="#15130F" stroke-width="4"/>
+  <text x="620" y="186" fill="#FFFFFF" font-family="'Archivo', sans-serif" font-size="20" font-weight="900" text-anchor="middle">v₄</text>
+
+  <!-- Labels -->
+  <text x="180" y="250" fill="#15130F" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="700" text-anchor="middle">输入实体 (Input Entity)</text>
+  <text x="400" y="340" fill="#15130F" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="700" text-anchor="middle">消息传递与聚合 (Message Aggregation)</text>
+  <text x="620" y="250" fill="#15130F" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="700" text-anchor="middle">推理输出 (Reasoning Output)</text>
+</svg>
+

@@ -1,0 +1,54 @@
+baseURL = '/'
+title = '林亦舟'
+locale = 'zh-CN'
+
+[params]
+author = '林亦舟'
+bio = '写代码，读论文，偶尔看话剧，最近在玩一款很难的文字游戏。这里记录我在做的和喜欢的事情。'
+email = 'yizhou@mail.edu'
+github = 'https://github.com'
+footerNote = '网格系统 · 12 栏 · 原色'
+
+[markup]
+[markup.goldmark]
+[markup.goldmark.renderer]
+unsafe = true
+[markup.goldmark.parser]
+[markup.goldmark.parser.attribute]
+enabled = true
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 4
+ordered = false
+
+[menu]
+[[menu.main]]
+identifier = 'academic'
+name = '学术主页'
+url = '/academic/'
+weight = 10
+[[menu.main]]
+identifier = 'publications'
+name = '研究出版'
+url = '/publications/'
+weight = 20
+[[menu.main]]
+identifier = 'portfolio'
+name = '作品集'
+url = '/portfolio/'
+weight = 30
+[[menu.main]]
+identifier = 'blog'
+name = 'Blog'
+url = '/blog/'
+weight = 40
+[[menu.main]]
+identifier = 'tools'
+name = '小工具'
+url = '/tools/'
+weight = 50
+[[menu.main]]
+identifier = 'interests'
+name = '兴趣'
+url = '/interests/'
+weight = 60

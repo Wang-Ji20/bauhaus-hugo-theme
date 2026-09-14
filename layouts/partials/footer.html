@@ -1,0 +1,10 @@
+{{ $wrapClass := "wrap" }}
+{{ if and .IsPage (ne .Section "academic") }}
+{{ $wrapClass = "wrap-distill" }}
+{{ end }}
+<div class="{{ $wrapClass }} footer-wrap">
+  <footer class="site-footer">
+    <span>© {{ now.Format "2006" }} {{ site.Params.author | default site.Title }}</span>
+    <span class="footer-note">{{ site.Params.footerNote | default "网格系统 · 12 栏 · 原色" }}</span>
+  </footer>
+</div>

@@ -1,0 +1,38 @@
+:root {
+    /* Bauhaus Palette */
+    --paper: #f2efe7;
+    --paper-tint: #e8e4d9;
+    --ink: #15130f;
+    --ink-light: rgba(21, 19, 15, 0.65);
+    --ink-faint: rgba(21, 19, 15, 0.12);
+    --red: #d62828;
+    --blue: #1d4e89;
+    --yellow: #f2b705;
+    --purple: #5b3e96;
+    --white: #ffffff;
+
+    /* Typography Stacks (with robust local/system fallbacks for low network) */
+    --font-display:
+        "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+        Arial, sans-serif;
+    --font-body:
+        "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+    --font-mono:
+        "IBM Plex Mono", Menlo, Consolas, Monaco, "Courier New", monospace;
+
+    /* Geometry & Borders */
+    --border-thick: 3px solid var(--ink);
+    --border-medium: 2px solid var(--ink);
+    --border-thin: 1.5px solid var(--ink);
+    --border-faint: 1px solid var(--ink-faint);
+
+    /* Layout Widths */
+    --wrap-max: 1180px;
+    --wrap-reading: 820px;
+    --wrap-distill: 1534px;
+
+    /* Transitions */
+    --trans-fast: 0.15s ease;
+    --trans-hover: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}

@@ -1,0 +1,28 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ if not .IsHome }}{{ .Title }} — {{ end }}{{ site.Title }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.bio }}{{ end }}">
+
+<!-- Google Fonts preconnect with system font fallback in CSS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap"
+  rel="stylesheet">
+
+<!-- Modular CSS via Hugo Pipes -->
+{{ $cssFiles := slice "css/variables.css" "css/base.css" "css/header.css" "css/hero.css" "css/portals.css"
+"css/academic.css" "css/distill.css" "css/components.css" "css/lists.css" "css/footer.css" }}
+{{ $styles := slice }}
+{{ range $cssFiles }}
+{{ with resources.Get . }}
+{{ $styles = $styles | append . }}
+{{ end }}
+{{ end }}
+{{ $bundle := $styles | resources.Concat "css/bundle.css" | minify }}
+<link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
+
+<!-- Vanilla JS Interactions -->
+{{ with resources.Get "js/main.js" | minify }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{ end }}

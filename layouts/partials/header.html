@@ -1,0 +1,28 @@
+{{ $wrapClass := "wrap" }}
+{{ if and .IsPage (ne .Section "academic") }}
+{{ $wrapClass = "wrap-distill" }}
+{{ end }}
+
+{{ if .IsHome }}
+<div class="{{ $wrapClass }}">
+  <header class="site-header clean-border">
+    <div class="logo"><span class="logo-shape" aria-hidden="true"></span>{{ site.Title }}</div>
+    <nav class="site-nav" aria-label="外部链接">
+      <a href="mailto:{{ site.Params.email }}">邮箱</a>
+      <a href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+</div>
+{{ else }}
+<div class="{{ $wrapClass }}">
+  <header class="site-header">
+    <a href="/" class="logo" aria-label="返回首页"><span class="logo-shape" aria-hidden="true"></span>{{ site.Title }}</a>
+    <nav class="site-nav" aria-label="网站导航">
+      <a href="/" {{ if .IsHome }}class="active" {{ end }}>首页</a>
+      {{ range site.Menus.main }}
+      <a href="{{ .URL }}" {{ if in $.RelPermalink .URL }}class="active" {{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+  </header>
+</div>
+{{ end }}
