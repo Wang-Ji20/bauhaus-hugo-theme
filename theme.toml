@@ -1,0 +1,9 @@
+name = "bauhaus"
+license = "MIT"
+description = "An Bauhaus like Hugo theme"
+homepage = "https://example.com"
+min_version = "0.110.0"
+
+[author]
+  name = "Your Name"
+  homepage = "https://example.com"

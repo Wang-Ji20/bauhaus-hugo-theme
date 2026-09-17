@@ -1,6 +1,8 @@
 baseURL = '/'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
+theme = "bauhaus"
+themesDir = "../.."
 
 [params]
 github = 'https://github.com'
