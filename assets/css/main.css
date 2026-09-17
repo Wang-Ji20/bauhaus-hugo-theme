@@ -1,10 +1,9 @@
-/* Bauhaus Master Stylesheet Manifest */
 @import "variables.css";
 @import "base.css";
 @import "header.css";
 @import "hero.css";
 @import "portals.css";
-@import "academic.css";
+@import "life.css";
 @import "distill.css";
 @import "components.css";
 @import "lists.css";

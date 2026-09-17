@@ -3,7 +3,6 @@ defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
 
 [params]
-email = 'yizhou@mail.edu'
 github = 'https://github.com'
 math = true
 
@@ -36,46 +35,39 @@ bio = 'Coding, reading papers, occasionally watching avant-garde theater, and pl
 footerNote = 'Grid System · 12 Columns · Bauhaus'
 
 [[languages.en.menus.main]]
-identifier = 'academic'
-name = 'Academic'
-pageRef = '/academic'
-url = '/academic/'
+identifier = 'blog'
+name = 'Blog'
+pageRef = '/blog'
+url = '/blog/'
 weight = 10
-
-[[languages.en.menus.main]]
-identifier = 'publications'
-name = 'Publications'
-pageRef = '/publications'
-url = '/publications/'
-weight = 20
 
 [[languages.en.menus.main]]
 identifier = 'portfolio'
 name = 'Portfolio'
 pageRef = '/portfolio'
 url = '/portfolio/'
-weight = 30
-
-[[languages.en.menus.main]]
-identifier = 'blog'
-name = 'Blog'
-pageRef = '/blog'
-url = '/blog/'
-weight = 40
+weight = 20
 
 [[languages.en.menus.main]]
 identifier = 'tools'
 name = 'Tools'
 pageRef = '/tools'
 url = '/tools/'
-weight = 50
+weight = 30
 
 [[languages.en.menus.main]]
-identifier = 'interests'
-name = 'Interests'
-pageRef = '/interests'
-url = '/interests/'
-weight = 60
+identifier = 'life'
+name = 'Life'
+pageRef = '/life'
+url = '/life/'
+weight = 40
+
+[[languages.en.menus.main]]
+identifier = 'about'
+name = 'About'
+pageRef = '/about'
+url = '/about/'
+weight = 50
 
 [languages.zh]
 locale = 'zh-CN'
@@ -89,43 +81,36 @@ bio = '写代码，读论文，偶尔看话剧，最近在玩一款很难的文�
 footerNote = '网格系统 · 12 栏 · 原色'
 
 [[languages.zh.menus.main]]
-identifier = 'academic'
-name = '学术主页'
-pageRef = '/academic'
-url = '/zh/academic/'
+identifier = 'blog'
+name = 'Blog'
+pageRef = '/blog'
+url = '/zh/blog/'
 weight = 10
-
-[[languages.zh.menus.main]]
-identifier = 'publications'
-name = '研究出版'
-pageRef = '/publications'
-url = '/zh/publications/'
-weight = 20
 
 [[languages.zh.menus.main]]
 identifier = 'portfolio'
 name = '作品集'
 pageRef = '/portfolio'
 url = '/zh/portfolio/'
-weight = 30
-
-[[languages.zh.menus.main]]
-identifier = 'blog'
-name = 'Blog'
-pageRef = '/blog'
-url = '/zh/blog/'
-weight = 40
+weight = 20
 
 [[languages.zh.menus.main]]
 identifier = 'tools'
 name = '小工具'
 pageRef = '/tools'
 url = '/zh/tools/'
-weight = 50
+weight = 30
 
 [[languages.zh.menus.main]]
-identifier = 'interests'
-name = '兴趣'
-pageRef = '/interests'
-url = '/zh/interests/'
-weight = 60
+identifier = 'life'
+name = '生活'
+pageRef = '/life'
+url = '/zh/life/'
+weight = 40
+
+[[languages.zh.menus.main]]
+identifier = 'about'
+name = '关于'
+pageRef = '/about'
+url = '/zh/about/'
+weight = 50

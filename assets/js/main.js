@@ -1,6 +1,4 @@
-// Lightweight Bauhaus Site Interactions (< 2KB)
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Accessible Image ALT Button Toggle
     const altButtons = document.querySelectorAll(".alt-toggle-btn");
     altButtons.forEach((btn) => {
         btn.addEventListener("click", (e) => {
@@ -18,13 +16,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 2. Active TOC Highlighting (Distill Layout)
-    const tocLinks = document.querySelectorAll(
-        ".distill-toc nav a, .mobile-toc-details nav a",
-    );
-    const headings = Array.from(
-        document.querySelectorAll(".distill-middle h2, .distill-middle h3"),
-    );
+    const tocLinks = document.querySelectorAll(".distill-toc nav a, .mobile-toc-details nav a");
+    const headings = Array.from(document.querySelectorAll(".distill-middle h2, .distill-middle h3"));
 
     if (headings.length > 0 && tocLinks.length > 0) {
         let isClickScrolling = false;
@@ -41,7 +34,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         };
 
-        // Instant click highlighting (fixes near-sections and no-scroll cases)
         tocLinks.forEach((link) => {
             link.addEventListener("click", () => {
                 const href = link.getAttribute("href");
@@ -54,15 +46,11 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Accurate reading-position scroll spy
         let ticking = false;
         const updateOnScroll = () => {
             if (isClickScrolling) return;
 
-            // If scrolled to bottom of document, activate the last heading
-            const isBottom =
-                window.innerHeight + window.scrollY >=
-                document.documentElement.scrollHeight - 60;
+            const isBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
             if (isBottom) {
                 const last = headings[headings.length - 1];
                 if (last && last.id) {
@@ -71,7 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
 
-            // Otherwise find the heading that has passed the reading threshold (top 130px)
             const readingThreshold = 130;
             let activeId = null;
 
@@ -93,21 +80,16 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         };
 
-        window.addEventListener(
-            "scroll",
-            () => {
-                if (!ticking) {
-                    window.requestAnimationFrame(() => {
-                        updateOnScroll();
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            },
-            { passive: true },
-        );
+        window.addEventListener("scroll", () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateOnScroll();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
 
-        // Initial check on load (handle hash if present)
         if (window.location.hash) {
             try {
                 setActiveLink(decodeURIComponent(window.location.hash));
@@ -119,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // 3. Sync Distill Right Margin with Footnotes
     const footnotes = document.querySelector(".footnotes");
     const distillRight = document.querySelector(".distill-right");
     const distillGrid = document.querySelector(".distill-grid");
@@ -136,7 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 const item = document.createElement("div");
                 item.className = "sidenote-item";
                 const num = idx + 1;
-                // Clean text excluding backref
                 const clone = li.cloneNode(true);
                 const backref = clone.querySelector(".footnote-backref");
                 if (backref) backref.remove();
@@ -145,5 +125,70 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             distillRight.appendChild(container);
         }
+    }
+
+    const segmentedControl = document.querySelector(".segmented-control");
+    if (segmentedControl) {
+        const tabs = segmentedControl.querySelectorAll(".tab-btn");
+        const panels = document.querySelectorAll(".life-shell .tab-panel");
+
+        const switchTab = (tabName, updateHash = true) => {
+            if (!tabName) return;
+            const targetBtn = segmentedControl.querySelector(`[data-tab="${tabName}"]`);
+            const targetPanel = document.getElementById(`panel-${tabName}`);
+            if (!targetBtn || !targetPanel) return;
+
+            tabs.forEach((btn) => {
+                const isActive = btn === targetBtn;
+                btn.classList.toggle("is-active", isActive);
+                btn.setAttribute("aria-selected", isActive ? "true" : "false");
+            });
+
+            panels.forEach((panel) => {
+                const isActive = panel === targetPanel;
+                panel.classList.toggle("is-active", isActive);
+                if (isActive) {
+                    panel.removeAttribute("hidden");
+                } else {
+                    panel.setAttribute("hidden", "true");
+                }
+            });
+
+            if (updateHash && window.location.hash !== `#${tabName}`) {
+                history.replaceState(null, "", `#${tabName}`);
+            }
+        };
+
+        tabs.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const tabName = btn.getAttribute("data-tab");
+                switchTab(tabName, true);
+            });
+        });
+
+        const initialHash = window.location.hash.replace("#", "");
+        if (initialHash && ["travel", "reviews", "interests"].includes(initialHash)) {
+            switchTab(initialHash, false);
+        }
+
+        segmentedControl.addEventListener("keydown", (e) => {
+            const tabsArray = Array.from(tabs);
+            const currentIndex = tabsArray.indexOf(document.activeElement);
+            if (currentIndex === -1) return;
+
+            let nextIndex = null;
+            if (e.key === "ArrowRight") {
+                nextIndex = (currentIndex + 1) % tabsArray.length;
+            } else if (e.key === "ArrowLeft") {
+                nextIndex = (currentIndex - 1 + tabsArray.length) % tabsArray.length;
+            }
+
+            if (nextIndex !== null) {
+                e.preventDefault();
+                tabsArray[nextIndex].focus();
+                const tabName = tabsArray[nextIndex].getAttribute("data-tab");
+                switchTab(tabName, true);
+            }
+        });
     }
 });

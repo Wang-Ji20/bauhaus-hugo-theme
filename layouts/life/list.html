@@ -1,0 +1,101 @@
+{{ define "main" }}
+<div class="wrap life-shell">
+  <header class="life-header">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </header>
+
+  <div class="life-nav-wrap">
+    <div class="segmented-control" role="tablist" aria-label="{{ i18n "life_title" | default "Life" }} sub-navigation">
+      <button class="tab-btn is-active" role="tab" id="tab-interests" aria-selected="true" aria-controls="panel-interests" data-tab="interests">
+        <svg class="tab-glyph" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5s-1.12-2.5-2.5-2.5z"/>
+        </svg>
+        <span>{{ i18n "life_interests_title" | default "Interests" }}</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-travel" aria-selected="false" aria-controls="panel-travel" data-tab="travel">
+        <svg class="tab-glyph" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        <span>{{ i18n "life_travel_title" | default "Travel" }}</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" data-tab="reviews">
+        <svg class="tab-glyph" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+        <span>{{ i18n "life_reviews_title" | default "Reviews" }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="tab-panels">
+    <section class="tab-panel is-active" id="panel-interests" role="tabpanel" aria-labelledby="tab-interests">
+      <div class="cards-grid">
+        {{ range .Pages }}
+        <article class="content-card">
+          <div>
+            <div class="card-meta">
+              {{ if .Date }}<span>{{ .Date.Format "2006-01-02" }}</span>{{ end }}
+              {{ with .Params.tags }}<span class="tag-chip">{{ index . 0 }}</span>{{ end }}
+            </div>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <p>{{ .Summary | plainify | truncate 130 }}</p>
+          </div>
+          <div class="card-footer">
+            <a href="{{ .RelPermalink }}" class="read-more">{{ i18n "enter_reading" | default "Read post →" }}</a>
+          </div>
+        </article>
+        {{ end }}
+
+        <article class="content-card">
+          <div>
+            <div class="card-meta">
+              <span>2026</span>
+              <span class="tag-chip">Word Games</span>
+            </div>
+            <h3>{{ if eq .Language.Lang "zh" }}文字游戏与语言迷宫{{ else }}Cryptic Crosswords & Word Puzzles{{ end }}</h3>
+            <p>{{ if eq .Language.Lang "zh" }}探讨高难度变位词、离散逻辑规则与网格解谜中的语言结构之美。{{ else }}Field notes on high-difficulty cryptic puzzles, anagrams, and constraint-based linguistic mazes.{{ end }}</p>
+          </div>
+          <div class="card-footer">
+            <span class="tag-chip" style="border-style: dashed;">{{ if eq .Language.Lang "zh" }}札记{{ else }}Notes{{ end }}</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-travel" role="tabpanel" aria-labelledby="tab-travel">
+      <div class="life-placeholder-card">
+        <div class="life-placeholder-header">
+          <div class="life-placeholder-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+          </div>
+          <div>
+            <h2>{{ i18n "life_travel_title" | default "Travel" }}</h2>
+            <span class="status-pill">{{ i18n "coming_soon" | default "Coming Soon" }}</span>
+          </div>
+        </div>
+        <p>{{ if eq .Language.Lang "zh" }}地图标记、旅行路线与实地考察手记正在整理中。{{ else }}Interactive map, field pins, and trip logs are currently being compiled. Check back soon.{{ end }}</p>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews">
+      <div class="life-placeholder-card">
+        <div class="life-placeholder-header">
+          <div class="life-placeholder-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+            </svg>
+          </div>
+          <div>
+            <h2>{{ i18n "life_reviews_title" | default "Reviews" }}</h2>
+            <span class="status-pill">{{ i18n "coming_soon" | default "Coming Soon" }}</span>
+          </div>
+        </div>
+        <p>{{ if eq .Language.Lang "zh" }}基于 NeoDB 的影视、书籍与舞台剧文化记录同步即将上线。{{ else }}NeoDB-sourced film, book, and stage performance log integration is coming soon.{{ end }}</p>
+      </div>
+    </section>
+  </div>
+</div>
+{{ end }}

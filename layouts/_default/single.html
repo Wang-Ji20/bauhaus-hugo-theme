@@ -7,13 +7,16 @@
       {{ if .Date }}<span>🗓 {{ .Date.Format "2006-01-02" }}</span>{{ end }}
       <span>⏱ {{ i18n "reading_time" (dict "Count" .ReadingTime) | default (printf "约 %d 分钟阅读" .ReadingTime) }}</span>
       {{ with .Params.tags }}
-      <span>🏷 {{ delimit . " · " }}</span>
+      <span class="tags-group">
+        {{ range . }}
+        <span class="tag-chip">{{ . }}</span>
+        {{ end }}
+      </span>
       {{ end }}
     </div>
   </header>
 
   <div class="distill-grid">
-    <!-- Left Column: Table of Contents (Desktop Sticky) -->
     <aside class="distill-left" aria-label="{{ i18n "toc_label" | default "Table of Contents" }}">
       {{ if .TableOfContents }}
       <div class="distill-toc">
@@ -23,12 +26,11 @@
       {{ end }}
     </aside>
 
-    <!-- Middle Column: Main Content -->
     <section class="distill-middle">
-      <!-- Mobile / Tablet Collapsible TOC -->
       {{ if .TableOfContents }}
       <details class="mobile-toc-details">
-        <summary><span>{{ i18n "mobile_toc" | default "📑 Click to view table of contents" }}</span> <span>▾</span></summary>
+        <summary><span>{{ i18n "mobile_toc" | default "📑 Click to view table of contents" }}</span> <span>▾</span>
+        </summary>
         {{ .TableOfContents }}
       </details>
       {{ end }}
@@ -38,10 +40,8 @@
       </div>
     </section>
 
-    <!-- Right Column: Sidenotes & References (Desktop Sticky) -->
     <aside class="distill-right" aria-label="{{ i18n "sidenotes_label" | default "Notes & Sidenotes" }}">
       <div class="distill-right-header">{{ i18n "sidenotes_title" | default "Sidenotes & References" }}</div>
-      <!-- Dynamically populated from article footnotes and margin-notes -->
     </aside>
   </div>
 </article>

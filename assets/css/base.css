@@ -13,8 +13,8 @@ html {
 }
 
 body {
-    background-color: var(--paper);
-    color: var(--ink);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-body);
     line-height: 1.7;
     overflow-x: hidden;
@@ -32,16 +32,14 @@ main#main-content {
     width: 100%;
 }
 
-/* Accessibility Focus States */
 :focus-visible {
-    outline: 3px solid var(--blue);
+    outline: 3px solid var(--color-accent-blog);
     outline-offset: 2px;
 }
 
-/* Selection Color in Bauhaus Yellow */
 ::selection {
-    background-color: var(--yellow);
-    color: var(--ink);
+    background-color: var(--color-accent-portfolio);
+    color: var(--color-ink);
 }
 
 h1,
@@ -58,6 +56,31 @@ h6,
     color: inherit;
 }
 
+:root {
+    --section-accent: var(--color-accent-life);
+}
+[data-section="blog"],
+.section-blog {
+    --section-accent: var(--color-accent-blog);
+}
+[data-section="portfolio"],
+.section-portfolio {
+    --section-accent: var(--color-accent-portfolio);
+}
+[data-section="tools"],
+.section-tools {
+    --section-accent: var(--color-accent-tools);
+}
+[data-section="life"],
+.section-life,
+[data-section="interests"] {
+    --section-accent: var(--color-accent-life);
+}
+[data-section="about"],
+.section-about {
+    --section-accent: var(--color-ink);
+}
+
 a {
     color: inherit;
     text-decoration: none;
@@ -65,17 +88,24 @@ a {
 }
 
 a:hover {
-    color: var(--red);
+    color: var(--section-accent);
 }
 
-.article-body a {
+.article-body a,
+.text-link {
+    color: var(--color-ink);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-thickness: 1.5px;
+    transition:
+        color var(--trans-fast),
+        text-decoration-color var(--trans-fast);
 }
 
-.article-body a:hover {
-    color: var(--red);
+.article-body a:hover,
+.text-link:hover {
+    color: var(--section-accent);
+    text-decoration-color: var(--section-accent);
 }
 
 img {
@@ -84,7 +114,6 @@ img {
     display: block;
 }
 
-/* Containers */
 .wrap {
     width: 100%;
     max-width: var(--wrap-max);

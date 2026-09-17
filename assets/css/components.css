@@ -1,10 +1,7 @@
-/* Bauhaus Components & Markdown Elements */
-
-/* Accessible Image Figure with Bauhaus ALT Button */
 .bauhaus-figure {
     margin: 32px 0;
     border: var(--border-medium);
-    background-color: var(--white);
+    background-color: var(--color-paper-alt);
     position: relative;
     overflow: hidden;
 }
@@ -20,14 +17,13 @@
     display: block;
 }
 
-/* Accessible ALT Button */
 .alt-toggle-btn {
     position: absolute;
     bottom: 12px;
     right: 12px;
-    background-color: var(--ink);
-    color: var(--paper);
-    border: 2px solid var(--ink);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    border: 2px solid var(--color-ink);
     font-family: var(--font-display);
     font-weight: 900;
     font-size: 11px;
@@ -46,19 +42,19 @@
 
 .alt-toggle-btn:hover,
 .alt-toggle-btn:focus-visible {
-    background-color: var(--red);
-    color: var(--white);
+    background-color: var(--color-accent-life);
+    color: var(--color-paper-alt);
     transform: translateY(-2px);
 }
 
 .alt-panel {
     display: none;
-    background-color: var(--ink);
-    color: var(--paper);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
     padding: 14px 18px;
     font-size: 13px;
     line-height: 1.6;
-    border-top: 2px solid var(--red);
+    border-top: 2px solid var(--color-accent-life);
 }
 
 .alt-panel.is-open {
@@ -71,7 +67,7 @@
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 11px;
-    color: var(--yellow);
+    color: var(--color-accent-portfolio);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 4px;
@@ -80,17 +76,16 @@
 .bauhaus-figure figcaption {
     padding: 10px 16px;
     font-size: 13px;
-    color: var(--ink-light);
-    border-top: 1px solid var(--ink-faint);
-    background-color: var(--paper-tint);
+    color: var(--color-ink-light);
+    border-top: 1px solid var(--color-ink-faint);
+    background-color: var(--color-paper-tint);
     font-weight: 500;
 }
 
-/* Article Typography */
 .article-body {
     font-size: 16px;
     line-height: 1.85;
-    color: var(--ink);
+    color: var(--color-ink);
 }
 
 .article-body p {
@@ -101,7 +96,7 @@
     font-size: 26px;
     margin: 44px 0 18px;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 2px solid var(--color-ink);
     position: relative;
 }
 
@@ -112,7 +107,7 @@
     bottom: -2px;
     width: 36px;
     height: 2px;
-    background-color: var(--red);
+    background-color: var(--color-accent-life);
 }
 
 .article-body h3 {
@@ -135,10 +130,9 @@
     line-height: 1.75;
 }
 
-/* Blockquotes */
 .article-body blockquote {
-    border-left: 5px solid var(--blue);
-    background-color: rgba(29, 78, 137, 0.05);
+    border-left: 5px solid var(--color-accent-blog);
+    background-color: color-mix(in srgb, var(--color-accent-blog) 5%, transparent);
     margin: 28px 0;
     padding: 18px 24px;
     font-size: 15.5px;
@@ -149,23 +143,22 @@
     margin-bottom: 0;
 }
 
-/* Code & Syntax */
 .article-body code {
     font-family: var(--font-mono);
     font-size: 0.88em;
-    background-color: var(--paper-tint);
+    background-color: var(--color-paper-tint);
     padding: 2px 6px;
-    border: 1px solid var(--ink-faint);
+    border: 1px solid var(--color-ink-faint);
 }
 
 .article-body pre {
     margin: 28px 0;
     padding: 18px 20px;
-    background-color: var(--ink);
-    color: var(--paper);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
     border: var(--border-medium);
     overflow-x: auto;
-    border-left: 6px solid var(--yellow);
+    border-left: 6px solid var(--color-accent-portfolio);
 }
 
 .article-body pre code {
@@ -177,7 +170,6 @@
     line-height: 1.65;
 }
 
-/* Tables */
 .article-body table {
     width: 100%;
     border-collapse: collapse;
@@ -187,43 +179,46 @@
 }
 
 .article-body th {
-    background-color: var(--ink);
-    color: var(--paper);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
     font-family: var(--font-display);
     font-weight: 700;
     padding: 12px 14px;
     text-align: left;
-    border: 1px solid var(--ink);
+    border: 1px solid var(--color-ink);
 }
 
 .article-body td {
     padding: 10px 14px;
-    border: 1px solid var(--ink-faint);
+    border: 1px solid var(--color-ink-faint);
 }
 
 .article-body tr:nth-child(even) {
-    background-color: var(--paper-tint);
+    background-color: var(--color-paper-tint);
 }
 
-/* Footnotes Section (Hugo Default Goldmark) */
 .footnotes {
     margin-top: 56px;
     padding-top: 28px;
     border-top: var(--border-thick);
     font-size: 13.5px;
-    color: var(--ink-light);
+    color: var(--color-ink-light);
 }
 
 .footnotes::before {
-    content: "注释与参考文献 (References)";
+    content: "References";
     display: block;
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 14px;
-    color: var(--ink);
+    color: var(--color-ink);
     margin-bottom: 16px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+}
+
+:lang(zh) .footnotes::before {
+    content: "注释与参考文献";
 }
 
 .footnotes hr {
@@ -241,12 +236,12 @@
 
 .footnote-ref {
     font-weight: 700;
-    color: var(--blue);
+    color: var(--color-accent-blog);
     padding: 0 2px;
 }
 
 .footnote-backref {
-    color: var(--red);
+    color: var(--color-accent-life);
     margin-left: 4px;
     font-weight: 700;
 }
@@ -260,4 +255,37 @@
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background-color: color-mix(
+        in srgb,
+        var(--section-accent, var(--color-accent-blog)) 15%,
+        transparent
+    );
+    color: var(--section-accent, var(--color-accent-blog));
+    border: 1.5px solid var(--section-accent, var(--color-accent-blog));
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+        background-color var(--trans-fast),
+        color var(--trans-fast);
+}
+
+.tag-chip:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--section-accent, var(--color-accent-blog)) 25%,
+        transparent
+    );
+    color: var(--section-accent, var(--color-accent-blog));
 }

@@ -1,9 +1,6 @@
 [external_links]
 other = "External Links"
 
-[email]
-other = "Email"
-
 [site_nav]
 other = "Site Navigation"
 
@@ -46,24 +43,6 @@ other = "{{ .Count }} posts"
 [view_tag]
 other = "View tag →"
 
-[academic_title]
-other = "Academic"
-
-[academic_interests]
-other = "Research Interests"
-
-[academic_education]
-other = "Education"
-
-[academic_bio]
-other = "Biography"
-
-[academic_links]
-other = "Related Links"
-
-[academic_contact]
-other = "Contact: "
-
 [alt_aria]
 other = "View accessibility description"
 
@@ -83,19 +62,13 @@ other = "Main Sections"
 other = "Explore"
 
 [portal_count]
-other = "6 Sections"
+other = "5 Sections"
 
-[portal_academic_title]
-other = "Academic"
+[portal_blog_title]
+other = "Blog"
 
-[portal_academic_desc]
-other = "Education & research background, in brief"
-
-[portal_publications_title]
-other = "Publications"
-
-[portal_publications_desc]
-other = "Published and submitted papers"
+[portal_blog_desc]
+other = "Writing, paper notes, and technical reflections"
 
 [portal_portfolio_title]
 other = "Portfolio"
@@ -103,23 +76,23 @@ other = "Portfolio"
 [portal_portfolio_desc]
 other = "Engineering projects made with care"
 
-[portal_blog_title]
-other = "Blog"
-
-[portal_blog_desc]
-other = "Paper notes and essays"
-
 [portal_tools_title]
 other = "Tools"
 
 [portal_tools_desc]
 other = "Handy utilities to solve daily hurdles"
 
-[portal_interests_title]
-other = "Interests"
+[portal_life_title]
+other = "Life"
 
-[portal_interests_desc]
-other = "Theater, games, and side interests"
+[portal_life_desc]
+other = "Travel logs, cultural reviews, and personal interests"
+
+[portal_about_title]
+other = "About"
+
+[portal_about_desc]
+other = "Colophon, friend links, and miscellaneous notes"
 
 [enter_arrow]
 other = "Enter →"
@@ -127,3 +100,32 @@ other = "Enter →"
 [self_intro_aria]
 other = "Introduction"
 
+[life_title]
+other = "Life"
+
+[life_subtitle]
+other = "Travel logs, cultural reviews, and personal interests."
+
+[life_travel_title]
+other = "Travel"
+
+[life_travel_desc]
+other = "Map + pins + trip logs"
+
+[life_reviews_title]
+other = "Reviews"
+
+[life_reviews_desc]
+other = "NeoDB-sourced film/book log"
+
+[life_interests_title]
+other = "Interests"
+
+[life_interests_desc]
+other = "Theater, word puzzles, and creative interests"
+
+[coming_soon]
+other = "Coming Soon"
+
+[coming_soon_desc]
+other = "This section is currently being compiled and will be available soon."

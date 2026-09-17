@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="wrap-reading about-shell">
+  <header class="section-hero">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="article-body">
+    {{ .Content }}
+  </div>
+</div>
+{{ end }}

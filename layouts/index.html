@@ -1,71 +1,73 @@
 {{ define "main" }}
-<section class="hero" aria-label="{{ i18n " self_intro_aria" | default "Introduction" }}">
+<section class="hero" aria-label="{{ i18n "self_intro_aria" | default "Introduction" }}">
   <div class="wrap hero-grid">
-    <h1 class="hero-title">{{ with .Params.hero_title }}{{ . | safeHTML }}{{ else }}Hello,<br>I'm {{ site.Params.author
-      }}.{{ end }}</h1>
+    <h1 class="hero-title">{{ with .Params.hero_title }}{{ . | safeHTML }}{{ else }}Hello,<br>I'm {{ site.Params.author }}.{{ end }}</h1>
     <p class="hero-sub">{{ with .Params.hero_sub }}{{ . }}{{ else }}{{ site.Params.bio }}{{ end }}</p>
     <div class="shape circle" aria-hidden="true"></div>
     <div class="shape triangle" aria-hidden="true"></div>
   </div>
 </section>
 
-<section class="portal-section" aria-label="{{ i18n " portal_section_aria" | default "Main Sections" }}">
+<section class="portal-section" aria-label="{{ i18n "portal_section_aria" | default "Main Sections" }}">
   <div class="wrap">
     <div class="portal-head">
       <h2>{{ i18n "explore_heading" | default "Explore" }}</h2>
-      <span>{{ i18n "portal_count" | default "6 Sections" }}</span>
+      <span>{{ i18n "portal_count" | default "5 Sections" }}</span>
     </div>
     <div class="portal-grid">
-      <a class="portal p-academic" href="{{ "/academic/" | relLangURL }}" aria-label="{{ i18n " portal_academic_title"
-        | default "Academic" }}">
-        <h3>{{ i18n "portal_academic_title" | default "Academic" }}</h3>
+      <a class="portal p-blog" href="{{ "/blog/" | relLangURL }}" aria-label="{{ i18n "portal_blog_title" | default "Blog" }}">
         <div>
-          <p>{{ i18n "portal_academic_desc" | default "Education & research background, in brief" }}</p><span class="go"
-            aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
+          <div class="portal-top">
+            <h3>{{ i18n "portal_blog_title" | default "Blog" }}</h3>
+            <span class="portal-glyph" aria-hidden="true"></span>
+          </div>
+          <p>{{ i18n "portal_blog_desc" | default "Writing, paper notes, and technical reflections" }}</p>
         </div>
-        <div class="deco" aria-hidden="true"></div>
+        <span class="go" aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
       </a>
-      <a class="portal p-pub" href="{{ "/publications/" | relLangURL }}" aria-label="{{ i18n "portal_publications_title" | default "Publications" }}">
-        <h3>{{ i18n "portal_publications_title" | default "Publications" }}</h3>
-        <div>
-          <p>{{ i18n "portal_publications_desc" | default "Published and submitted papers" }}</p><span class="go"
-            aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
-        </div>
-        <div class="deco" aria-hidden="true"></div>
-      </a>
+
       <a class="portal p-portfolio" href="{{ "/portfolio/" | relLangURL }}" aria-label="{{ i18n "portal_portfolio_title" | default "Portfolio" }}">
-        <h3>{{ i18n "portal_portfolio_title" | default "Portfolio" }}</h3>
         <div>
-          <p>{{ i18n "portal_portfolio_desc" | default "Engineering projects made with care" }}</p><span class="go"
-            aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
+          <div class="portal-top">
+            <h3>{{ i18n "portal_portfolio_title" | default "Portfolio" }}</h3>
+            <span class="portal-glyph" aria-hidden="true"></span>
+          </div>
+          <p>{{ i18n "portal_portfolio_desc" | default "Engineering & creative projects made with care" }}</p>
         </div>
-        <div class="deco" aria-hidden="true"></div>
+        <span class="go" aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
       </a>
-      <a class="portal p-blog" href="{{ "/blog/" | relLangURL }}" aria-label="{{ i18n " portal_blog_title" |
-        default "Blog" }}">
-        <h3>{{ i18n "portal_blog_title" | default "Blog" }}</h3>
+
+      <a class="portal p-tools" href="{{ "/tools/" | relLangURL }}" aria-label="{{ i18n "portal_tools_title" | default "Tools" }}">
         <div>
-          <p>{{ i18n "portal_blog_desc" | default "Paper notes and essays" }}</p><span class="go" aria-hidden="true">{{
-            i18n "enter_arrow" | default "Enter →" }}</span>
+          <div class="portal-top">
+            <h3>{{ i18n "portal_tools_title" | default "Tools" }}</h3>
+            <span class="portal-glyph" aria-hidden="true"></span>
+          </div>
+          <p>{{ i18n "portal_tools_desc" | default "Handy utilities to solve daily hurdles" }}</p>
         </div>
-        <div class="deco" aria-hidden="true"></div>
+        <span class="go" aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
       </a>
-      <a class="portal p-tools" href="{{ "/tools/" | relLangURL }}" aria-label="{{ i18n " portal_tools_title" |
-        default "Tools" }}">
-        <h3>{{ i18n "portal_tools_title" | default "Tools" }}</h3>
+
+      <a class="portal p-life" href="{{ "/life/" | relLangURL }}" aria-label="{{ i18n "portal_life_title" | default "Life" }}">
         <div>
-          <p>{{ i18n "portal_tools_desc" | default "Handy utilities to solve daily hurdles" }}</p><span class="go"
-            aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
+          <div class="portal-top">
+            <h3>{{ i18n "portal_life_title" | default "Life" }}</h3>
+            <span class="portal-glyph" aria-hidden="true"></span>
+          </div>
+          <p>{{ i18n "portal_life_desc" | default "Travel logs, cultural reviews, and personal interests" }}</p>
         </div>
-        <div class="deco" aria-hidden="true"></div>
+        <span class="go" aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
       </a>
-      <a class="portal p-interest" href="{{ "/interests/" | relLangURL }}" aria-label="{{ i18n "portal_interests_title" | default "Interests" }}">
-        <h3>{{ i18n "portal_interests_title" | default "Interests" }}</h3>
-        <div>
-          <p>{{ i18n "portal_interests_desc" | default "Theater, games, and side interests" }}</p><span class="go"
-            aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
+
+      <a class="portal p-about" href="{{ "/about/" | relLangURL }}" aria-label="{{ i18n "portal_about_title" | default "About" }}">
+        <div class="portal-main">
+          <div class="portal-top">
+            <h3>{{ i18n "portal_about_title" | default "About" }}</h3>
+            <span class="portal-glyph" aria-hidden="true"></span>
+          </div>
+          <p>{{ i18n "portal_about_desc" | default "Colophon, friend links, and miscellaneous notes" }}</p>
         </div>
-        <div class="deco" aria-hidden="true"></div>
+        <span class="go" aria-hidden="true">{{ i18n "enter_arrow" | default "Enter →" }}</span>
       </a>
     </div>
   </div>
