@@ -16,7 +16,8 @@
 {{ $bundle := $styles | resources.Concat "css/bundle.css" | minify }}
 <link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
 
-{{ with resources.Get "js/main.js" | minify }}
+{{/* TypeScript, compiled by Hugo's built-in esbuild: no Node toolchain needed. */}}
+{{ with resources.Get "js/main.ts" | js.Build (dict "targetPath" "js/main.min.js" "minify" true) }}
 <script src="{{ .RelPermalink }}" defer></script>
 {{ end }}
 
